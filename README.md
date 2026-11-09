@@ -3,6 +3,8 @@
 A minimal macOS menu bar app that plays a looping video as your desktop wallpaper,
 behind the desktop icons. Swift + AppKit + AVFoundation, no dependencies. macOS 14+.
 
+![Backdrop playing a video wallpaper, with its menu open](docs/demo.gif)
+
 ## Build
 
 Requires the Xcode Command Line Tools (`xcode-select --install`).
