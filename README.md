@@ -61,3 +61,7 @@ battery. It resumes when the condition clears, unless you paused it from the men
 - `Sources/Backdrop/PowerMonitor.swift`: lock, display sleep and battery detection
 - `Sources/Backdrop/VideoBookmark.swift`: remembers the chosen video
 - `build.sh`: builds and packages `Backdrop.app`
+
+## License
+
+MIT. See [LICENSE](LICENSE).
