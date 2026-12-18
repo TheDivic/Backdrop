@@ -1,10 +1,14 @@
 #!/bin/bash
-# Builds Backdrop.app in ./build (release, ad-hoc signed).
+# Builds a universal (arm64 + x86_64) Backdrop.app in ./build (release, ad-hoc signed).
+# Pass --zip to also produce build/Backdrop-<version>.zip for a GitHub release.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-swift build -c release
-BIN="$(swift build -c release --show-bin-path)/Backdrop"
+VERSION="1.0"
+ARCHS=(--arch arm64 --arch x86_64)
+
+swift build -c release "${ARCHS[@]}"
+BIN="$(swift build -c release "${ARCHS[@]}" --show-bin-path)/Backdrop"
 APP="build/Backdrop.app"
 
 rm -rf "$APP"
@@ -21,7 +25,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>CFBundleIdentifier</key><string>local.backdrop.Backdrop</string>
     <key>CFBundleExecutable</key><string>Backdrop</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>1.0</string>
+    <key>CFBundleShortVersionString</key><string>$VERSION</string>
     <key>CFBundleVersion</key><string>1</string>
     <key>LSMinimumSystemVersion</key><string>14.0</string>
     <key>LSUIElement</key><true/>
@@ -32,3 +36,10 @@ PLIST
 
 codesign --force --sign - "$APP"
 echo "Built $APP"
+
+if [[ "${1:-}" == "--zip" ]]; then
+    ZIP="build/Backdrop-$VERSION.zip"
+    rm -f "$ZIP"
+    ditto -c -k --keepParent "$APP" "$ZIP"
+    echo "Packaged $ZIP"
+fi

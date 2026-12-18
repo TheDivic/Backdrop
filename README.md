@@ -5,7 +5,23 @@ behind the desktop icons. Swift + AppKit + AVFoundation, no dependencies. macOS 
 
 ![Backdrop playing a video wallpaper, with its menu open](docs/demo.gif)
 
-## Build
+## Download
+
+1. Download `Backdrop-1.0.zip` from the
+   [latest release](https://github.com/TheDivic/Backdrop/releases/latest) and unzip it.
+2. Move `Backdrop.app` to `/Applications`.
+3. Open it. Backdrop is not notarized by Apple, so macOS blocks the first launch.
+   Go to **System Settings → Privacy & Security**, scroll down and click
+   **Open Anyway**. Or remove the quarantine flag from a terminal, then open it:
+
+   ```sh
+   xattr -dr com.apple.quarantine /Applications/Backdrop.app
+   ```
+
+The app is a universal binary (Apple silicon and Intel) and needs macOS 14 or later.
+Look for its icon in the menu bar: there is no Dock icon.
+
+## Build from source
 
 Requires the Xcode Command Line Tools (`xcode-select --install`).
 
@@ -13,7 +29,8 @@ Requires the Xcode Command Line Tools (`xcode-select --install`).
 ./build.sh
 ```
 
-This builds in release mode and produces an ad-hoc signed `build/Backdrop.app`.
+This builds in release mode and produces an ad-hoc signed, universal
+`build/Backdrop.app`. `./build.sh --zip` also packages it as `build/Backdrop-1.0.zip`.
 
 ## Run
 
@@ -31,7 +48,7 @@ For quick testing you can pass a video path directly (not saved):
 ./build/Backdrop.app/Contents/MacOS/Backdrop ~/Movies/clip.mp4
 ```
 
-## Install into /Applications
+## Install a source build into /Applications
 
 Quit Backdrop first, then:
 
